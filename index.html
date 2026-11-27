@@ -579,7 +579,7 @@ footer{margin-top:80px;padding-bottom:48px}
 
   /* hosted files: videos/video-1.mp4 ... videos/video-4.mp4 */
   function tryLoad(url,ok){var v=document.createElement('video');v.preload='metadata';v.muted=true;v.onloadedmetadata=function(){ok();v.removeAttribute('src');v.load()};v.onerror=function(){};v.src=url}
-  V.forEach(function(x,k){var u='videos/video-'+(k+1)+'.mp4';tryLoad(u,function(){if(!V[k].url)setVideo(k,u,false)})});
+  V.forEach(function(x,k){var u='video-'+(k+1)+'.mp4';tryLoad(u,function(){if(!V[k].url)setVideo(k,u,false)})});
 
   function layout(){
     var cw=cards[0].el.offsetWidth||280;
