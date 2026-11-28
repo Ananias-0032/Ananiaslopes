@@ -652,8 +652,13 @@ html.lite .panel{background:#08080b}
   stage.addEventListener('pointerdown',function(e){
     if(e.target.closest('.del'))return;
     dragging=true;target=null;vel=0;moved=0;sx=e.clientX;sr=r;
-    downCard=e.target.closest('.card');stage.classList.add('drag');kick();
+    downCard=e.target.closest('.card')||cardAt(e.clientX,e.clientY);stage.classList.add('drag');kick();
   });
+  /* 3D hit-testing is unreliable on some browsers: fall back to the front card's on-screen box */
+  function cardAt(x,y){
+    var c=cards[frontIdx()].el,b=c.getBoundingClientRect();
+    return x>=b.left&&x<=b.right&&y>=b.top&&y<=b.bottom?c:null;
+  }
   addEventListener('pointermove',function(e){
     if(!dragging)return;
     var dx=e.clientX-sx;moved=Math.max(moved,Math.abs(dx));
